@@ -1,0 +1,19 @@
+prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Book {
+  id          String  @id @default(uuid())
+  title       String
+  author      String
+  description String
+  review      String?
+  coverImage  String
+  isUserAdded Boolean @default(false)
+}
